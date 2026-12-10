@@ -723,10 +723,9 @@ nav img {
     min-width: 3vw;
 }
 
+/* no z-index/position here: it would isolate the h1 blend-mode and the text would stay white on hover */
 .pro-title {
     flex: 1;
-    position: relative;
-    z-index: 11;
 }
 
 .project h1 {
