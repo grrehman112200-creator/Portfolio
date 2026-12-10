@@ -203,12 +203,35 @@ const projectAnim = () => {
     if (!window.matchMedia("(min-width: 1051px) and (hover: hover)").matches) return;
 
     const circle = document.querySelector("#circle");
+    const projects = document.querySelectorAll(".project");
 
-    document.querySelectorAll(".project").forEach((project) => {
+    // hide every preview image instantly (used on leave and as a safety net)
+    const hideAll = () => {
+        projects.forEach((p) => {
+            const im = p.querySelector("img");
+            gsap.killTweensOf(im);
+            gsap.to(im, { opacity: 0, scale: 0.92, duration: 0.25, ease: "power3.out", overwrite: true });
+        });
+    };
+
+    projects.forEach((project) => {
         const img = project.querySelector("img");
-        let rotate = 0;
-        let diffrot = 0;
+        let lastX = 0;
 
+        // cursor enters THIS project box -> hide all others, show only this one
+        project.addEventListener("mouseenter", () => {
+            projects.forEach((p) => {
+                if (p !== project) {
+                    const other = p.querySelector("img");
+                    gsap.killTweensOf(other);
+                    gsap.set(other, { opacity: 0 });
+                }
+            });
+            gsap.killTweensOf(img);
+            gsap.to(img, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" });
+        });
+
+        // cursor leaves this box -> this image disappears automatically
         project.addEventListener("mouseleave", () => {
             gsap.to(circle, {
                 backgroundColor: "#999",
@@ -218,20 +241,15 @@ const projectAnim = () => {
             });
             circle.innerHTML = ``;
             circle.style.mixBlendMode = "difference";
-            gsap.to(img, {
-                opacity: 0,
-                scale: 0.92,
-                duration: 0.3,
-                ease: Power3
-            });
+            gsap.killTweensOf(img);
+            gsap.to(img, { opacity: 0, scale: 0.92, duration: 0.25, ease: "power3.out" });
         });
 
+        // cursor moves inside this box -> image follows the cursor
         project.addEventListener("mousemove", (dets) => {
             const rect = project.getBoundingClientRect();
-            const top = dets.clientY - rect.top;
-            const left = dets.clientX - rect.left;
-            diffrot = dets.clientX - rotate;
-            rotate = dets.clientX;
+            const diffrot = dets.clientX - lastX;
+            lastX = dets.clientX;
 
             gsap.to(circle, {
                 backgroundColor: "#dadada",
@@ -244,15 +262,18 @@ const projectAnim = () => {
             circle.style.mixBlendMode = "normal";
 
             gsap.to(img, {
-                opacity: 1,
-                scale: 1,
-                top: top,
-                left: left,
-                ease: Power3,
-                rotate: gsap.utils.clamp(-20, 20, diffrot * 0.3)
+                top: dets.clientY - rect.top,
+                left: dets.clientX - rect.left,
+                rotate: gsap.utils.clamp(-20, 20, diffrot * 0.3),
+                ease: "power3.out",
+                overwrite: "auto"
             });
         });
     });
+
+    // if the cursor leaves the whole project list, make sure nothing stays visible
+    const list = document.querySelector("#projects-container");
+    if (list) list.addEventListener("mouseleave", hideAll);
 }
 projectAnim();
 
