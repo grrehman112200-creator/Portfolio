@@ -199,8 +199,15 @@ aboutDets();
 // PROJECT
 
 const projectAnim = () => {
+    // hover preview only on desktop / mouse devices (mobile shows thumbnails via CSS)
+    if (!window.matchMedia("(min-width: 1051px) and (hover: hover)").matches) return;
+
+    const circle = document.querySelector("#circle");
 
     document.querySelectorAll(".project").forEach((project) => {
+        const img = project.querySelector("img");
+        let rotate = 0;
+        let diffrot = 0;
 
         project.addEventListener("mouseleave", () => {
             gsap.to(circle, {
@@ -208,22 +215,24 @@ const projectAnim = () => {
                 scale: 1,
                 duration: 0.2,
                 ease: Expo
-            })
-            circle.innerHTML = ``
-            circle.style.mixBlendMode = "difference"
-            gsap.to(project.querySelector("img"), {
+            });
+            circle.innerHTML = ``;
+            circle.style.mixBlendMode = "difference";
+            gsap.to(img, {
                 opacity: 0,
-                ease: Power3,
-            })
+                scale: 0.92,
+                duration: 0.3,
+                ease: Power3
+            });
         });
 
-        var rotate = 0;
-        var diffrot = 0;
         project.addEventListener("mousemove", (dets) => {
-            var top = dets.clientY - project.getBoundingClientRect().top;
-            var left = dets.clientX - project.getBoundingClientRect().left;
+            const rect = project.getBoundingClientRect();
+            const top = dets.clientY - rect.top;
+            const left = dets.clientX - rect.left;
             diffrot = dets.clientX - rotate;
             rotate = dets.clientX;
+
             gsap.to(circle, {
                 backgroundColor: "#dadada",
                 scale: 12,
@@ -231,14 +240,16 @@ const projectAnim = () => {
                 ease: Expo
             });
 
-            circle.innerHTML = `<p>view</p>`
-            circle.style.mixBlendMode = "normal"
-            gsap.to(project.querySelector("img"), {
+            circle.innerHTML = `<p>view</p>`;
+            circle.style.mixBlendMode = "normal";
+
+            gsap.to(img, {
                 opacity: 1,
+                scale: 1,
                 top: top,
                 left: left,
                 ease: Power3,
-                rotate: gsap.utils.clamp(-20, 20, diffrot * 0.3),
+                rotate: gsap.utils.clamp(-20, 20, diffrot * 0.3)
             });
         });
     });
