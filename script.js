@@ -412,7 +412,6 @@ const realContactForm = () => {
     const form = document.querySelector("#contact-form");
     const successMsg = document.querySelector("#submit-success");
     const submitBtn = document.querySelector("#submit-btn");
-    const servicesSelect = document.querySelector("#services");
 
     if (!form) return;
 
@@ -427,15 +426,11 @@ const realContactForm = () => {
     form.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        // pull selected values out of the multi-select safely
-        let selectedServices = "";
-        if (servicesSelect) {
-            selectedServices = Array.from(servicesSelect.selectedOptions)
-                .map(opt => opt.value)
-                .join(", ");
-        }
+        // collect all ticked service checkboxes
+        const selectedServices = Array.from(form.querySelectorAll("input[name='Services']:checked"))
+            .map(box => box.value)
+            .join(", ");
 
-        const budgetField = form.querySelector("[name='Budget']");
         const nameField = form.querySelector("[name='Name']");
         const emailField = form.querySelector("[name='Email']");
         const messageField = form.querySelector("[name='Message']");
@@ -444,7 +439,6 @@ const realContactForm = () => {
             Name: nameField ? nameField.value : "",
             Email: emailField ? emailField.value : "",
             Services: selectedServices,
-            Budget: budgetField ? budgetField.value : "",
             Message: messageField ? messageField.value : ""
         };
 
