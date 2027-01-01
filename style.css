@@ -2806,3 +2806,26 @@ nav img {
 .cert-modal-close:hover {
     color: var(--gray);
 }
+
+/* Hero lines: fill the same width (line 1 is 8vw / 88vw wide) */
+#about .bounding:nth-of-type(2) h3,
+#about .bounding:nth-of-type(3) h3,
+#about .bounding:nth-of-type(4) h3 {
+    font-size: 11.95vw;
+    letter-spacing: 0.002em;
+    line-height: 0.98;
+    white-space: nowrap;
+}
+@media (max-width: 600px) {
+    #about .bounding:nth-of-type(1) h3 {
+        font-size: 8vw;
+        line-height: 1.25;
+        white-space: nowrap;
+    }
+    #about .bounding:nth-of-type(2) h3,
+    #about .bounding:nth-of-type(3) h3,
+    #about .bounding:nth-of-type(4) h3 {
+        font-size: 11.95vw;
+        line-height: 0.98;
+    }
+}
