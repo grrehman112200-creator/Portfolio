@@ -2844,3 +2844,17 @@ nav img {
 
 
 
+
+/* Hero lines: SAME font size on all lines; width filled by letter-spacing only */
+#about .bounding:nth-of-type(1) h3,
+#about .bounding:nth-of-type(2) h3,
+#about .bounding:nth-of-type(3) h3,
+#about .bounding:nth-of-type(4) h3 {
+    font-size: 8vw;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+#about .bounding:nth-of-type(1) h3 { letter-spacing: 0; }
+#about .bounding:nth-of-type(2) h3 { letter-spacing: 0.16vw; }
+#about .bounding:nth-of-type(3) h3,
+#about .bounding:nth-of-type(4) h3 { letter-spacing: 0.28vw; }
