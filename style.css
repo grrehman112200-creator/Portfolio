@@ -2858,3 +2858,4 @@ nav img {
 #about .bounding:nth-of-type(2) h3 { letter-spacing: 0.16vw; }
 #about .bounding:nth-of-type(3) h3,
 #about .bounding:nth-of-type(4) h3 { letter-spacing: 0.28vw; }
+#about .bounding:nth-of-type(3) h3,#about .bounding:nth-of-type(4) h3 { letter-spacing: 0; }
